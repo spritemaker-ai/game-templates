@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpriteMaker Playground</title>
+    <style>
+      body { margin: 0; padding: 24px; background: #0e141c; color: #e9eef5; font: 14px/1.5 system-ui, sans-serif; }
+      canvas { display: block; width: 100%; max-width: 960px; aspect-ratio: 8 / 3; border-radius: 12px; cursor: pointer; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; max-width: 960px; }
+      button, select { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #2c3a48; background: #131b26; color: inherit; cursor: pointer; }
+      #hud { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" aria-label="Playground. Press Space or tap to jump."></canvas>
+    <div class="bar">
+      <span id="hud"></span>
+    </div>
+    <div class="bar" id="styles"></div>
+    <div class="bar" id="axes"></div>
+    <div class="bar">
+      <button id="attack">Attack (X)</button>
+      <button id="play-again" hidden>Play again</button>
+      <button id="pause">Pause</button>
+      <button id="remix">Remix everything</button>
+      <button id="sound">Sound off</button>
+    </div>
+    <script type="module">
+      // Serve this folder over HTTP (e.g. `npx serve .`) with the packs in ./packs/.
+      import { createPlayground, AXES, optionsFor } from './src/game.js';
+
+      const hud = document.getElementById('hud');
+      const playAgainButton = document.getElementById('play-again');
+      const pauseButton = document.getElementById('pause');
+      let paused = false;
+      const game = await createPlayground({
+        canvas: document.getElementById('game'),
+        manifestUrl: './packs/manifest.json',
+        onTick: (s) => {
+          playAgainButton.hidden = s.phase !== 'over';
+          hud.textContent = `Score ${Math.floor(s.score)} · Best ${s.best} · Lives ${s.lives}` +
+            (s.phase === 'ready' ? ' · Space to jump, X to attack' : s.phase === 'over' ? ' · Game over' : '');
+        },
+        onSelection: syncSelects,
+      });
+
+      for (const style of game.manifest.styles) {
+        const b = document.createElement('button');
+        b.textContent = style.name;
+        b.onclick = () => game.applyStyle(style.id);
+        document.getElementById('styles').append(b);
+      }
+      const selects = {};
+      for (const axis of AXES) {
+        const s = document.createElement('select');
+        s.title = axis;
+        for (const entry of optionsFor(game.manifest, axis)) s.add(new Option(`${axis}: ${entry.name}`, entry.id));
+        s.onchange = () => game.select({ [axis]: s.value });
+        selects[axis] = s;
+        document.getElementById('axes').append(s);
+      }
+      function syncSelects(sel) {
+        for (const axis of AXES) if (selects[axis]) selects[axis].value = sel[axis];
+      }
+      syncSelects(game.selection);
+
+      document.getElementById('attack').onpointerdown = (e) => {
+        e.preventDefault();
+        game.attack();
+      };
+      playAgainButton.onclick = () => {
+        game.playAgain();
+        document.getElementById('game').focus();
+      };
+      pauseButton.onclick = () => {
+        paused = !paused;
+        pauseButton.textContent = paused ? 'Resume' : 'Pause';
+        if (paused) game.pause();
+        else game.start();
+      };
+      document.getElementById('remix').onclick = () => game.remix();
+      const soundButton = document.getElementById('sound');
+      soundButton.onclick = () => {
+        game.setSoundEnabled(!game.soundEnabled);
+        soundButton.textContent = game.soundEnabled ? 'Sound on' : 'Sound off';
+      };
+      document.addEventListener('visibilitychange', () =>
+        document.visibilityState === 'visible' && !paused ? game.start() : game.pause()
+      );
+      game.start();
+      document.getElementById('game').focus();
+    </script>
+  </body>
+</html>

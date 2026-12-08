@@ -1,0 +1,710 @@
+{
+  "$comment": "Every prompt and model used to make the packs in ./packs, generated with SpriteMaker.",
+  "game": "SpriteMaker Playground",
+  "defaults": {
+    "model": "gpt-image-2.6-flare"
+  },
+  "projects": {
+    "pixel": {
+      "name": "Playground - Pixel art",
+      "artStyle": "pixel-art",
+      "promptPrefix": "16-bit pixel art",
+      "promptSuffix": "chunky square pixels, crisp hard edges, limited bright retro palette",
+      "inheritOrgStyleGuide": false
+    },
+    "cyberpunk": {
+      "name": "Playground - Cyberpunk",
+      "artStyle": "cyberpunk",
+      "promptPrefix": "neon cyberpunk illustration",
+      "promptSuffix": "glowing magenta and teal rim light, sleek tech details",
+      "inheritOrgStyleGuide": false
+    },
+    "darkFantasy": {
+      "name": "Playground - Dark fantasy",
+      "artStyle": "fantasy",
+      "promptPrefix": "dark fantasy painting",
+      "promptSuffix": "moody desaturated tones, dramatic candlelight highlights, gritty texture",
+      "inheritOrgStyleGuide": false
+    },
+    "handDrawn": {
+      "name": "Playground - Hand-drawn",
+      "artStyle": "hand-drawn",
+      "promptPrefix": "hand-drawn ink and watercolor sketch",
+      "promptSuffix": "loose pencil lines, paper texture, soft washes",
+      "inheritOrgStyleGuide": false
+    },
+    "clay": {
+      "name": "Playground - 3D clay",
+      "artStyle": "",
+      "promptPrefix": "3D claymation render",
+      "promptSuffix": "soft plasticine texture with fingerprints, rounded shapes, warm studio lighting",
+      "inheritOrgStyleGuide": false
+    }
+  },
+  "assets": [
+    {
+      "id": "pixel_hero",
+      "kind": "image",
+      "category": "character",
+      "name": "Playground pixel hero",
+      "transparent": true,
+      "project": "pixel",
+      "extra": {
+        "pixelArt": {
+          "enabled": true
+        }
+      },
+      "prompt": "An original game hero: a small fox adventurer with a green scarf and a tiny satchel, full body, side view facing right, standing"
+    },
+    {
+      "id": "pixel_hero_run",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "run_cycle",
+      "frames": 6,
+      "reference": "pixel_hero",
+      "name": "Playground pixel hero run",
+      "project": "pixel",
+      "prompt": "a small fox adventurer with a green scarf and a tiny satchel running to the right, side view"
+    },
+    {
+      "id": "pixel_hero_hop",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "custom_animation",
+      "frames": 6,
+      "reference": "pixel_hero",
+      "name": "Playground pixel hero hop",
+      "project": "pixel",
+      "customLabel": "Bouncy hop",
+      "customDescription": "moves right with springy two-footed hops: crouch, spring up, tuck, land",
+      "prompt": "a small fox adventurer with a green scarf and a tiny satchel hopping forward to the right, side view"
+    },
+    {
+      "id": "pixel_hero_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "attack_sequence",
+      "frames": 6,
+      "reference": "pixel_hero",
+      "name": "Playground pixel hero attack",
+      "project": "pixel",
+      "prompt": "a small fox adventurer with a green scarf and a tiny satchel swinging a small wooden sword in a quick forward arc, side view facing right"
+    },
+    {
+      "id": "pixel_enemy",
+      "kind": "image",
+      "category": "enemy",
+      "name": "Playground pixel enemy",
+      "transparent": true,
+      "project": "pixel",
+      "extra": {
+        "pixelArt": {
+          "enabled": true
+        }
+      },
+      "prompt": "An original game enemy: a round wobbly slime blob with big eyes, full body, side view facing left"
+    },
+    {
+      "id": "pixel_enemy_walk",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "patrol_walk",
+      "frames": 4,
+      "reference": "pixel_enemy",
+      "name": "Playground pixel enemy walk",
+      "project": "pixel",
+      "prompt": "a round wobbly slime blob with big eyes walking to the left, side view"
+    },
+    {
+      "id": "pixel_enemy_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "attack_sequence",
+      "frames": 4,
+      "reference": "pixel_enemy",
+      "name": "Playground pixel enemy attack",
+      "project": "pixel",
+      "prompt": "a round wobbly slime blob with big eyes lunging forward in a squishy body slam, side view facing left"
+    },
+    {
+      "id": "pixel_pickup",
+      "kind": "image",
+      "category": "item",
+      "name": "Playground pixel pickup",
+      "transparent": true,
+      "project": "pixel",
+      "extra": {
+        "pixelArt": {
+          "enabled": true
+        }
+      },
+      "prompt": "A collectible game pickup: a spinning gold coin with a star emblem, centered"
+    },
+    {
+      "id": "pixel_sky",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "sky_layer",
+      "aspectRatio": "16:9",
+      "name": "Playground pixel sky",
+      "project": "pixel",
+      "extra": {
+        "pixelArt": {
+          "enabled": true
+        }
+      },
+      "prompt": "Side-scrolling game background: a sunny sky over rolling green hills and distant mountains with puffy clouds, wide panorama"
+    },
+    {
+      "id": "pixel_ground",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "mid_layer",
+      "aspectRatio": "16:9",
+      "transparent": true,
+      "name": "Playground pixel ground",
+      "project": "pixel",
+      "extra": {
+        "pixelArt": {
+          "enabled": true
+        }
+      },
+      "prompt": "Side-scrolling game ground strip: grassy dirt ground with small pebbles, a flat walkable top edge running straight across the full width, solid terrain below it, side view"
+    },
+    {
+      "id": "pixel_music",
+      "kind": "music",
+      "model": "ace-step-1.5",
+      "duration": 30,
+      "instrumental": true,
+      "loop": true,
+      "name": "Playground pixel music",
+      "prompt": "upbeat chiptune adventure loop, square wave lead, bouncy bass, 140 bpm, seamless loop for a side-scrolling game, instrumental"
+    },
+    {
+      "id": "cyberpunk_hero",
+      "kind": "image",
+      "category": "character",
+      "name": "Playground cyberpunk hero",
+      "transparent": true,
+      "project": "cyberpunk",
+      "prompt": "An original game hero: a courier runner in a hooded jacket with a glowing visor and light-up sneakers, full body, side view facing right, standing"
+    },
+    {
+      "id": "cyberpunk_hero_run",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "run_cycle",
+      "frames": 6,
+      "reference": "cyberpunk_hero",
+      "name": "Playground cyberpunk hero run",
+      "project": "cyberpunk",
+      "prompt": "a courier runner in a hooded jacket with a glowing visor and light-up sneakers running to the right, side view"
+    },
+    {
+      "id": "cyberpunk_hero_hop",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "custom_animation",
+      "frames": 6,
+      "reference": "cyberpunk_hero",
+      "name": "Playground cyberpunk hero hop",
+      "project": "cyberpunk",
+      "customLabel": "Bouncy hop",
+      "customDescription": "moves right with springy two-footed hops: crouch, spring up, tuck, land",
+      "prompt": "a courier runner in a hooded jacket with a glowing visor and light-up sneakers hopping forward to the right, side view"
+    },
+    {
+      "id": "cyberpunk_hero_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "attack_sequence",
+      "frames": 6,
+      "reference": "cyberpunk_hero",
+      "name": "Playground cyberpunk hero attack",
+      "project": "cyberpunk",
+      "prompt": "a courier runner in a hooded jacket with a glowing visor and light-up sneakers throwing a fast punch wrapped in crackling neon energy, side view facing right"
+    },
+    {
+      "id": "cyberpunk_enemy",
+      "kind": "image",
+      "category": "enemy",
+      "name": "Playground cyberpunk enemy",
+      "transparent": true,
+      "project": "cyberpunk",
+      "prompt": "An original game enemy: a stubby wheeled security robot with a single red sensor eye, full body, side view facing left"
+    },
+    {
+      "id": "cyberpunk_enemy_walk",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "patrol_walk",
+      "frames": 4,
+      "reference": "cyberpunk_enemy",
+      "name": "Playground cyberpunk enemy walk",
+      "project": "cyberpunk",
+      "prompt": "a stubby wheeled security robot with a single red sensor eye walking to the left, side view"
+    },
+    {
+      "id": "cyberpunk_enemy_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "attack_sequence",
+      "frames": 4,
+      "reference": "cyberpunk_enemy",
+      "name": "Playground cyberpunk enemy attack",
+      "project": "cyberpunk",
+      "prompt": "a stubby wheeled security robot with a single red sensor eye thrusting a sparking electric prod forward, side view facing left"
+    },
+    {
+      "id": "cyberpunk_pickup",
+      "kind": "image",
+      "category": "item",
+      "name": "Playground cyberpunk pickup",
+      "transparent": true,
+      "project": "cyberpunk",
+      "prompt": "A collectible game pickup: a glowing holographic data chip, centered"
+    },
+    {
+      "id": "cyberpunk_sky",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "sky_layer",
+      "aspectRatio": "16:9",
+      "name": "Playground cyberpunk sky",
+      "project": "cyberpunk",
+      "prompt": "Side-scrolling game background: a night city skyline with towering neon skyscrapers, billboards glowing with abstract geometric light patterns, and haze, wide panorama"
+    },
+    {
+      "id": "cyberpunk_ground",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "mid_layer",
+      "aspectRatio": "16:9",
+      "transparent": true,
+      "name": "Playground cyberpunk ground",
+      "project": "cyberpunk",
+      "prompt": "Side-scrolling game ground strip: a metal rooftop walkway with glowing seams and vents, a flat walkable top edge running straight across the full width, solid terrain below it, side view"
+    },
+    {
+      "id": "cyberpunk_music",
+      "kind": "music",
+      "model": "ace-step-1.5",
+      "duration": 30,
+      "instrumental": true,
+      "loop": true,
+      "name": "Playground cyberpunk music",
+      "prompt": "driving synthwave loop, pulsing arpeggiated bass, gated drums, 118 bpm, seamless loop for a side-scrolling game, instrumental"
+    },
+    {
+      "id": "darkFantasy_hero",
+      "kind": "image",
+      "category": "character",
+      "name": "Playground darkFantasy hero",
+      "transparent": true,
+      "project": "darkFantasy",
+      "prompt": "An original game hero: a hooded wandering knight with a tattered cape carrying a small lantern, full body, side view facing right, standing"
+    },
+    {
+      "id": "darkFantasy_hero_run",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "run_cycle",
+      "frames": 6,
+      "reference": "darkFantasy_hero",
+      "name": "Playground darkFantasy hero run",
+      "project": "darkFantasy",
+      "prompt": "a hooded wandering knight with a tattered cape carrying a small lantern running to the right, side view"
+    },
+    {
+      "id": "darkFantasy_hero_hop",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "custom_animation",
+      "frames": 6,
+      "reference": "darkFantasy_hero",
+      "name": "Playground darkFantasy hero hop",
+      "project": "darkFantasy",
+      "customLabel": "Bouncy hop",
+      "customDescription": "moves right with springy two-footed hops: crouch, spring up, tuck, land",
+      "prompt": "a hooded wandering knight with a tattered cape carrying a small lantern hopping forward to the right, side view"
+    },
+    {
+      "id": "darkFantasy_hero_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "attack_sequence",
+      "frames": 6,
+      "reference": "darkFantasy_hero",
+      "name": "Playground darkFantasy hero attack",
+      "project": "darkFantasy",
+      "prompt": "a hooded wandering knight with a tattered cape carrying a small lantern slashing a short sword forward while holding the lantern back, side view facing right"
+    },
+    {
+      "id": "darkFantasy_enemy",
+      "kind": "image",
+      "category": "enemy",
+      "name": "Playground darkFantasy enemy",
+      "transparent": true,
+      "project": "darkFantasy",
+      "prompt": "An original game enemy: a hunched horned imp with glowing ember eyes, full body, side view facing left"
+    },
+    {
+      "id": "darkFantasy_enemy_walk",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "patrol_walk",
+      "frames": 4,
+      "reference": "darkFantasy_enemy",
+      "name": "Playground darkFantasy enemy walk",
+      "project": "darkFantasy",
+      "prompt": "a hunched horned imp with glowing ember eyes walking to the left, side view"
+    },
+    {
+      "id": "darkFantasy_enemy_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "attack_sequence",
+      "frames": 4,
+      "reference": "darkFantasy_enemy",
+      "name": "Playground darkFantasy enemy attack",
+      "project": "darkFantasy",
+      "prompt": "a hunched horned imp with glowing ember eyes raking its claws forward in a pouncing swipe, side view facing left"
+    },
+    {
+      "id": "darkFantasy_pickup",
+      "kind": "image",
+      "category": "item",
+      "name": "Playground darkFantasy pickup",
+      "transparent": true,
+      "project": "darkFantasy",
+      "prompt": "A collectible game pickup: a glowing violet soul gem, centered"
+    },
+    {
+      "id": "darkFantasy_sky",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "sky_layer",
+      "aspectRatio": "16:9",
+      "name": "Playground darkFantasy sky",
+      "project": "darkFantasy",
+      "prompt": "Side-scrolling game background: a misty haunted forest of twisted trees with a ruined castle under a pale moon, wide panorama"
+    },
+    {
+      "id": "darkFantasy_ground",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "mid_layer",
+      "aspectRatio": "16:9",
+      "transparent": true,
+      "name": "Playground darkFantasy ground",
+      "project": "darkFantasy",
+      "prompt": "Side-scrolling game ground strip: a mossy cracked cobblestone path with roots, a flat walkable top edge running straight across the full width, solid terrain below it, side view"
+    },
+    {
+      "id": "darkFantasy_music",
+      "kind": "music",
+      "model": "ace-step-1.5",
+      "duration": 30,
+      "instrumental": true,
+      "loop": true,
+      "name": "Playground darkFantasy music",
+      "prompt": "brooding dark orchestral loop, low strings ostinato, distant choir pads, steady drums, seamless loop for a side-scrolling game, instrumental"
+    },
+    {
+      "id": "handDrawn_hero",
+      "kind": "image",
+      "category": "character",
+      "name": "Playground handDrawn hero",
+      "transparent": true,
+      "project": "handDrawn",
+      "prompt": "An original game hero: a cheerful kid explorer with an oversized backpack and a paper map, full body, side view facing right, standing"
+    },
+    {
+      "id": "handDrawn_hero_run",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "run_cycle",
+      "frames": 6,
+      "reference": "handDrawn_hero",
+      "name": "Playground handDrawn hero run",
+      "project": "handDrawn",
+      "prompt": "a cheerful kid explorer with an oversized backpack and a paper map running to the right, side view"
+    },
+    {
+      "id": "handDrawn_hero_hop",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "custom_animation",
+      "frames": 6,
+      "reference": "handDrawn_hero",
+      "name": "Playground handDrawn hero hop",
+      "project": "handDrawn",
+      "customLabel": "Bouncy hop",
+      "customDescription": "moves right with springy two-footed hops: crouch, spring up, tuck, land",
+      "prompt": "a cheerful kid explorer with an oversized backpack and a paper map hopping forward to the right, side view"
+    },
+    {
+      "id": "handDrawn_hero_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "attack_sequence",
+      "frames": 6,
+      "reference": "handDrawn_hero",
+      "name": "Playground handDrawn hero attack",
+      "project": "handDrawn",
+      "prompt": "a cheerful kid explorer with an oversized backpack and a paper map swooping a big butterfly net forward, side view facing right"
+    },
+    {
+      "id": "handDrawn_enemy",
+      "kind": "image",
+      "category": "enemy",
+      "name": "Playground handDrawn enemy",
+      "transparent": true,
+      "project": "handDrawn",
+      "prompt": "An original game enemy: a grumpy walking cactus with tiny legs, full body, side view facing left"
+    },
+    {
+      "id": "handDrawn_enemy_walk",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "patrol_walk",
+      "frames": 4,
+      "reference": "handDrawn_enemy",
+      "name": "Playground handDrawn enemy walk",
+      "project": "handDrawn",
+      "prompt": "a grumpy walking cactus with tiny legs walking to the left, side view"
+    },
+    {
+      "id": "handDrawn_enemy_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "attack_sequence",
+      "frames": 4,
+      "reference": "handDrawn_enemy",
+      "name": "Playground handDrawn enemy attack",
+      "project": "handDrawn",
+      "prompt": "a grumpy walking cactus with tiny legs jabbing forward with its spiky arms, side view facing left"
+    },
+    {
+      "id": "handDrawn_pickup",
+      "kind": "image",
+      "category": "item",
+      "name": "Playground handDrawn pickup",
+      "transparent": true,
+      "project": "handDrawn",
+      "prompt": "A collectible game pickup: a doodled yellow star, centered"
+    },
+    {
+      "id": "handDrawn_sky",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "sky_layer",
+      "aspectRatio": "16:9",
+      "name": "Playground handDrawn sky",
+      "project": "handDrawn",
+      "prompt": "Side-scrolling game background: a sketchbook meadow with doodled trees, a windmill and loose cloud scribbles, wide panorama"
+    },
+    {
+      "id": "handDrawn_ground",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "mid_layer",
+      "aspectRatio": "16:9",
+      "transparent": true,
+      "name": "Playground handDrawn ground",
+      "project": "handDrawn",
+      "prompt": "Side-scrolling game ground strip: a solid block of warm brown soil with a bright green grassy top edge, outlined with a bold dark ink line all around, ink hatching inside, a flat walkable top edge running straight across the full width, solid terrain below it, side view"
+    },
+    {
+      "id": "handDrawn_music",
+      "kind": "music",
+      "model": "ace-step-1.5",
+      "duration": 30,
+      "instrumental": true,
+      "loop": true,
+      "name": "Playground handDrawn music",
+      "prompt": "playful acoustic loop, ukulele strumming, glockenspiel melody, light hand percussion, seamless loop for a side-scrolling game, instrumental"
+    },
+    {
+      "id": "clay_hero",
+      "kind": "image",
+      "category": "character",
+      "name": "Playground clay hero",
+      "transparent": true,
+      "project": "clay",
+      "prompt": "An original game hero: a round little clay robot with stubby legs and an antenna, full body, side view facing right, standing"
+    },
+    {
+      "id": "clay_hero_run",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "run_cycle",
+      "frames": 6,
+      "reference": "clay_hero",
+      "name": "Playground clay hero run",
+      "project": "clay",
+      "prompt": "a round little clay robot with stubby legs and an antenna running to the right, side view"
+    },
+    {
+      "id": "clay_hero_hop",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "custom_animation",
+      "frames": 6,
+      "reference": "clay_hero",
+      "name": "Playground clay hero hop",
+      "project": "clay",
+      "customLabel": "Bouncy hop",
+      "customDescription": "moves right with springy two-footed hops: crouch, spring up, tuck, land",
+      "prompt": "a round little clay robot with stubby legs and an antenna hopping forward to the right, side view"
+    },
+    {
+      "id": "clay_hero_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-character",
+      "stage": "attack_sequence",
+      "frames": 6,
+      "reference": "clay_hero",
+      "name": "Playground clay hero attack",
+      "project": "clay",
+      "prompt": "a round little clay robot with stubby legs and an antenna punching forward with a springy extending arm, side view facing right"
+    },
+    {
+      "id": "clay_enemy",
+      "kind": "image",
+      "category": "enemy",
+      "name": "Playground clay enemy",
+      "transparent": true,
+      "project": "clay",
+      "prompt": "An original game enemy: a clay snail with a spiky striped shell, full body, side view facing left"
+    },
+    {
+      "id": "clay_enemy_walk",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "patrol_walk",
+      "frames": 4,
+      "reference": "clay_enemy",
+      "name": "Playground clay enemy walk",
+      "project": "clay",
+      "prompt": "a clay snail with a spiky striped shell walking to the left, side view"
+    },
+    {
+      "id": "clay_enemy_attack",
+      "kind": "sprite-sheet",
+      "pipeline": "sprite-sheet-enemy",
+      "stage": "attack_sequence",
+      "frames": 4,
+      "reference": "clay_enemy",
+      "name": "Playground clay enemy attack",
+      "project": "clay",
+      "prompt": "a clay snail with a spiky striped shell charging forward headfirst behind its spiky shell, side view facing left"
+    },
+    {
+      "id": "clay_pickup",
+      "kind": "image",
+      "category": "item",
+      "name": "Playground clay pickup",
+      "transparent": true,
+      "project": "clay",
+      "prompt": "A collectible game pickup: a wrapped clay candy, centered"
+    },
+    {
+      "id": "clay_sky",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "sky_layer",
+      "aspectRatio": "16:9",
+      "name": "Playground clay sky",
+      "project": "clay",
+      "prompt": "Side-scrolling game background: a miniature clay diorama of candy-colored hills, lollipop trees and cotton clouds, wide panorama"
+    },
+    {
+      "id": "clay_ground",
+      "kind": "image",
+      "category": "stage",
+      "assetType": "mid_layer",
+      "aspectRatio": "16:9",
+      "transparent": true,
+      "name": "Playground clay ground",
+      "project": "clay",
+      "prompt": "Side-scrolling game ground strip: a clay ground strip of green grass on top of chocolate-brown soil, a flat walkable top edge running straight across the full width, solid terrain below it, side view"
+    },
+    {
+      "id": "clay_music",
+      "kind": "music",
+      "model": "ace-step-1.5",
+      "duration": 30,
+      "instrumental": true,
+      "loop": true,
+      "name": "Playground clay music",
+      "prompt": "bouncy quirky loop, marimba and pizzicato strings, tuba bass, whimsical, seamless loop for a side-scrolling game, instrumental"
+    },
+    {
+      "id": "sfx_retro_jump",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground retro jump",
+      "prompt": "Retro 8-bit jump sound effect, a quick rising square-wave blip"
+    },
+    {
+      "id": "sfx_retro_attack",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground retro attack",
+      "prompt": "Retro 8-bit sword swing sound effect, a short descending square-wave swish"
+    },
+    {
+      "id": "sfx_retro_pickup",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground retro pickup",
+      "prompt": "Retro 8-bit coin pickup sound effect, a bright two-note chime"
+    },
+    {
+      "id": "sfx_retro_hit",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground retro hit",
+      "prompt": "Retro 8-bit damage sound effect, a short crunchy noise burst"
+    },
+    {
+      "id": "sfx_cartoon_jump",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground cartoon jump",
+      "prompt": "Cartoon jump sound effect, a springy boing"
+    },
+    {
+      "id": "sfx_cartoon_attack",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground cartoon attack",
+      "prompt": "Cartoon swing sound effect, a fast airy whoosh"
+    },
+    {
+      "id": "sfx_cartoon_pickup",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground cartoon pickup",
+      "prompt": "Magical pickup sound effect, a bright sparkling bell shimmer"
+    },
+    {
+      "id": "sfx_cartoon_hit",
+      "kind": "sfx",
+      "model": "stable-audio-open-1.0",
+      "duration": 2,
+      "name": "Playground cartoon hit",
+      "prompt": "Cartoon bonk sound effect, a soft thud with a wobble"
+    }
+  ]
+}
